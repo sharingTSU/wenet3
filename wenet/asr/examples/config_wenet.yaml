@@ -1,0 +1,9 @@
+asr:
+  engine: wenet
+  
+  wenet:
+    device: cpu
+    model_name: wenetspeech
+    decode_method: attention_rescoring
+    beam_size: 5
+    decoding_chunk_size: -1
