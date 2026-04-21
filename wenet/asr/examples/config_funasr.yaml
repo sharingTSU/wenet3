@@ -1,0 +1,7 @@
+asr:
+  engine: funasr
+  
+  funasr:
+    device: cpu
+    model_name: funasr-paraformer
+    model_dir: null
