@@ -27,7 +27,13 @@ def load_checkpoint(model: torch.nn.Module, path: str) -> dict:
     rank = int(os.environ.get('RANK', 0))
     logging.info('[Rank {}] Checkpoint: loading from checkpoint {}'.format(
         rank, path))
-    checkpoint = torch.load(path, map_location='cpu', mmap=True)
+    import torch
+    torch_version = torch.__version__.split('.')
+    major_version = int(torch_version[0])
+    if major_version >= 2:
+        checkpoint = torch.load(path, map_location='cpu', mmap=True)
+    else:
+        checkpoint = torch.load(path, map_location='cpu')
     missing_keys, unexpected_keys = model.load_state_dict(checkpoint,
                                                           strict=False)
     if rank == 0:
